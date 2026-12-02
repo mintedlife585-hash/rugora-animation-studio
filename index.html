@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUGORA Animation Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10141c;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#191f2b;
+ border-bottom:1px solid #343b49;
+}
+header h1{margin:0;color:#ff873d;letter-spacing:3px}
+header p{color:#aab2c1;margin-bottom:0}
+main{padding:18px;max-width:850px;margin:auto}
+.panel{
+ background:#1b2230;padding:18px;
+ border:1px solid #343d4d;
+ border-radius:14px;margin-bottom:18px;
+}
+h2{font-size:18px;margin-top:0}
+.scene{
+ height:350px;border-radius:12px;
+ background:linear-gradient(#101827,#283447 65%,#111820);
+ position:relative;overflow:hidden;
+ display:flex;align-items:center;
+ justify-content:center;
+}
+.scene:before{
+ content:"";position:absolute;bottom:0;
+ height:95px;width:100%;
+ background:#171d27;border-top:3px solid #596273;
+}
+.window{
+ position:absolute;top:45px;
+ width:120px;height:90px;
+ border:4px solid #67758a;
+ background:#182c42;
+ box-shadow:0 0 25px #3375a455;
+}
+.character{
+ position:relative;z-index:2;
+ width:110px;height:220px;
+ transform-origin:center bottom;
+ transition:transform .3s;
+}
+.head{
+ width:78px;height:78px;
+ border-radius:50%;background:white;
+ border:5px solid #111;
+ margin:auto;position:relative;
+}
+.hair{
+ position:absolute;top:-8px;left:5px;
+ width:58px;height:22px;
+ background:#111;border-radius:50% 50% 10% 10%;
+}
+.eye{
+ position:absolute;top:32px;
+ width:6px;height:8px;
+ background:#111;border-radius:50%;
+}
+.eye.left{left:20px}
+.eye.right{right:20px}
+.body{
+ width:85px;height:105px;
+ margin:-2px auto 0;
+ background:#e87532;
+ border:5px solid #111;
+ border-radius:18px 18px 9px 9px;
+}
+.legs{
+ display:flex;justify-content:center;gap:8px;
+}
+.legs span{
+ height:55px;width:30px;
+ background:#252b35;border:4px solid #111;
+ border-radius:5px;
+}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+button{
+ background:#ed7838;color:white;
+ border:0;border-radius:9px;
+ padding:13px 17px;font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{background:#343e50}
+input[type=range]{width:100%;accent-color:#ed7838}
+.status{color:#aab2c1;font-size:13px}
+select{
+ width:100%;padding:12px;
+ background:#303b4d;color:white;
+ border:1px solid #596477;border-radius:8px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>RUGORA</h1>
+<p>Cinematic Survival Horror Animation Studio</p>
+</header>
+<main>
+<div class="panel">
+<h2>🎬 Scene Preview</h2>
+<div class="scene" id="scene">
+<div class="window"></div>
+<div class="character" id="character">
+<div class="head">
+<div class="hair"></div>
+<span class="eye left"></span>
+<span class="eye right"></span>
+</div>
+<div class="body"></div>
+<div class="legs"><span></span><span></span></div>
+</div>
+</div>
+<p class="status" id="status">Character ready · Scene 01</p>
+</div>
+<div class="panel">
+<h2>🎮 Character Controls</h2>
+<div class="controls">
+<button onclick="move(-35)">← Left</button>
+<button onclick="move(35)">Right →</button>
+<button class="secondary" onclick="reset()">Reset</button>
+</div>
+<p>Camera zoom</p>
+<input type="range" min="70" max="150" value="100"
+oninput="zoom(this.value)">
+</div>
+<div class="panel">
+<h2>🌌 Environment</h2>
+<select id="environment" onchange="changeScene(this.value)">
+<option value="airport">Abandoned Airport</option>
+<option value="forest">Dark Forest</option>
+<option value="bunker">Underground Bunker</option>
+<option value="ice">Frozen Wilderness</option>
+</select>
+</div>
+<div class="panel">
+<h2>RUGORA Production</h2>
+<p class="status">Prototype 01 · Character and environment controls</p>
+<p>Built for cinematic survival horror storytelling.</p>
+</div>
+</main>
+<script>
+let position=0;
+const character=document.getElementById("character");
+function move(amount){
+ position=Math.max(-100,Math.min(100,position+amount));
+ character.style.transform=
+ `translateX(${position}px) scale(${zoomLevel/100})`;
+ document.getElementById("status").textContent=
+ "Character position updated";
+}
+let zoomLevel=100;
+function zoom(value){
+ zoomLevel=Number(value);
+ character.style.transform=
+ `translateX(${position}px) scale(${zoomLevel/100})`;
+}
+function reset(){
+ position=0;zoomLevel=100;
+ character.style.transform="translateX(0) scale(1)";
+ document.querySelector('input[type=range]').value=100;
+ document.getElementById("status").textContent=
+ "Character reset · Ready";
+}
+function changeScene(value){
+ const colors={
+ airport:["#101827","#283447"],
+ forest:["#07150f","#173c27"],
+ bunker:["#171717","#444444"],
+ ice:["#102b42","#5a8ca8"]
+ };
+ const scene=document.getElementById("scene");
+ scene.style.background=
+ `linear-gradient(${colors[value][0]},${colors[value][1]} 75%)`;
+ document.getElementById("status").textContent=
+ value.toUpperCase()+" · Environment selected";
+}
+</script>
+</body>
+</html>
